@@ -3,59 +3,44 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Heart, Users, Building, Phone, ArrowRight, Shield, Star, Clock } from "lucide-react";
 import heroImage from "@/assets/hero-main.jpg";
-
 export default function Home() {
-  const services = [
-    {
-      icon: Heart,
-      title: "Supported Living",
-      description: "Semi-independent living services supporting care leavers in developing life skills and building independence.",
-      link: "/supported-living",
-      color: "care"
-    },
-    {
-      icon: Users,
-      title: "Recruitment & Staffing",
-      description: "Professional staffing solutions for healthcare organisations, providing trained and vetted carers, support workers, and nurses.",
-      link: "/recruitment",
-      color: "trust"
-    }
-  ];
-
-  const values = [
-    {
-      icon: Shield,
-      title: "Trust & Reliability",
-      description: "We build lasting relationships based on trust, ensuring consistent and reliable support for all our clients."
-    },
-    {
-      icon: Star,
-      title: "Quality Excellence",
-      description: "Our commitment to excellence means we provide the highest standards of care and professional service."
-    },
-    {
-      icon: Clock,
-      title: "24/7 Support",
-      description: "Round-the-clock support available when you need it most, providing peace of mind for all our service users."
-    }
-  ];
-
-  return (
-    <div className="min-h-screen">
+  const services = [{
+    icon: Heart,
+    title: "Supported Living",
+    description: "Semi-independent living services supporting care leavers in developing life skills and building independence.",
+    link: "/supported-living",
+    color: "care"
+  }, {
+    icon: Users,
+    title: "Recruitment & Staffing",
+    description: "Professional staffing solutions for healthcare organisations, providing trained and vetted carers, support workers, and nurses.",
+    link: "/recruitment",
+    color: "trust"
+  }];
+  const values = [{
+    icon: Shield,
+    title: "Trust & Reliability",
+    description: "We build lasting relationships based on trust, ensuring consistent and reliable support for all our clients."
+  }, {
+    icon: Star,
+    title: "Quality Excellence",
+    description: "Our commitment to excellence means we provide the highest standards of care and professional service."
+  }, {
+    icon: Clock,
+    title: "24/7 Support",
+    description: "Round-the-clock support available when you need it most, providing peace of mind for all our service users."
+  }];
+  return <div className="min-h-screen">
       {/* Hero Section */}
       <section className="relative bg-gradient-hero py-20 lg:py-32 overflow-hidden">
         <div className="absolute inset-0 opacity-20">
-          <img 
-            src={heroImage} 
-            alt="Caring support environment" 
-            className="w-full h-full object-cover"
-          />
+          <img src={heroImage} alt="Caring support environment" className="w-full h-full object-cover" />
         </div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-4xl mx-auto">
             <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6 leading-tight">
               Supporting Care Leavers & Healthcare Providers with
-              <span className="text-primary block mt-2">High-Quality Services</span>
+              
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground mb-8 leading-relaxed">
               At Lumen Care Ltd, we're dedicated to empowering care leavers to build independent lives whilst providing healthcare organisations with exceptional staffing solutions.
@@ -90,8 +75,7 @@ export default function Home() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-8">
-            {services.map((service, index) => (
-              <Card key={index} className="group hover:shadow-card transition-all duration-300 border-border">
+            {services.map((service, index) => <Card key={index} className="group hover:shadow-card transition-all duration-300 border-border">
                 <CardContent className="p-8">
                   <div className={`w-16 h-16 rounded-xl bg-${service.color}-soft flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
                     <service.icon className={`h-8 w-8 text-${service.color}`} />
@@ -109,8 +93,7 @@ export default function Home() {
                     </Link>
                   </Button>
                 </CardContent>
-              </Card>
-            ))}
+              </Card>)}
           </div>
         </div>
       </section>
@@ -128,8 +111,7 @@ export default function Home() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            {values.map((value, index) => (
-              <Card key={index} className="text-center border-border bg-card/60 backdrop-blur-sm">
+            {values.map((value, index) => <Card key={index} className="text-center border-border bg-card/60 backdrop-blur-sm">
                 <CardContent className="p-8">
                   <div className="w-16 h-16 rounded-full bg-primary-soft flex items-center justify-center mx-auto mb-6">
                     <value.icon className="h-8 w-8 text-primary" />
@@ -141,8 +123,7 @@ export default function Home() {
                     {value.description}
                   </p>
                 </CardContent>
-              </Card>
-            ))}
+              </Card>)}
           </div>
         </div>
       </section>
@@ -171,6 +152,5 @@ export default function Home() {
           </div>
         </div>
       </section>
-    </div>
-  );
+    </div>;
 }
