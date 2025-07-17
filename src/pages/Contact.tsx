@@ -52,23 +52,15 @@ export default function Contact() {
       [field]: value
     }));
   };
-  const contactInfo = [{
+  const contactInfo = {
     icon: Phone,
-    title: "Phone",
-    details: ["Main Office: 0800 123 456", "Recruitment: 0800 123 457", "Emergency: 0800 123 458"]
-  }, {
-    icon: Mail,
-    title: "Email",
-    details: ["info@lumencare.co.uk", "recruitment@lumencare.co.uk", "support@lumencare.co.uk"]
-  }, {
-    icon: MapPin,
-    title: "Address",
-    details: ["Lumen Care Ltd", "123 Care Street", "Birmingham, B1 1AA", "United Kingdom"]
-  }, {
-    icon: Clock,
-    title: "Office Hours",
-    details: ["Monday - Friday: 9:00 AM - 6:00 PM", "Saturday: 10:00 AM - 2:00 PM", "Sunday: Closed", "Emergency line: 24/7"]
-  }];
+    title: "Contact Information",
+    details: [
+      "Office number: 020 3004 4719",
+      "Recruitment email: staffing@lumencare.co.uk", 
+      "Supported living: info@lumencare.co.uk"
+    ]
+  };
   return <div className="min-h-screen">
       {/* Hero Section */}
       <section className="py-20 bg-gradient-hero">
@@ -134,25 +126,25 @@ export default function Contact() {
                 </p>
               </div>
 
-              <div className="grid gap-6">
-                {contactInfo.map((info, index) => <Card key={index} className="border-border">
-                    <CardContent className="p-6">
-                      <div className="flex items-start space-x-4">
-                        <div className="w-12 h-12 rounded-lg bg-primary-soft flex items-center justify-center flex-shrink-0">
-                          <info.icon className="h-6 w-6 text-primary" />
-                        </div>
-                        <div>
-                          <h3 className="text-lg font-semibold text-foreground mb-2">
-                            {info.title}
-                          </h3>
-                          {info.details.map((detail, detailIndex) => <p key={detailIndex} className="text-muted-foreground">
-                              {detail}
-                            </p>)}
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>)}
-              </div>
+              <Card className="border-border">
+                <CardContent className="p-6">
+                  <div className="flex items-start space-x-4">
+                    <div className="w-12 h-12 rounded-lg bg-primary-soft flex items-center justify-center flex-shrink-0">
+                      <contactInfo.icon className="h-6 w-6 text-primary" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-semibold text-foreground mb-2">
+                        {contactInfo.title}
+                      </h3>
+                      {contactInfo.details.map((detail, detailIndex) => (
+                        <p key={detailIndex} className="text-muted-foreground">
+                          {detail}
+                        </p>
+                      ))}
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
             </div>
           </div>
         </div>
