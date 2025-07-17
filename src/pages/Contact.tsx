@@ -7,7 +7,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Phone, Mail, MapPin, Clock, Send, MessageCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-
 export default function Contact() {
   const [formData, setFormData] = useState({
     name: "",
@@ -16,17 +15,18 @@ export default function Contact() {
     enquiryType: "",
     message: ""
   });
-  const { toast } = useToast();
-
+  const {
+    toast
+  } = useToast();
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     // Basic validation
     if (!formData.name || !formData.email || !formData.message) {
       toast({
         title: "Please fill in all required fields",
         description: "Name, email, and message are required.",
-        variant: "destructive",
+        variant: "destructive"
       });
       return;
     }
@@ -34,7 +34,7 @@ export default function Contact() {
     // Simulate form submission
     toast({
       title: "Message sent successfully!",
-      description: "We'll get back to you within 24 hours.",
+      description: "We'll get back to you within 24 hours."
     });
 
     // Reset form
@@ -46,63 +46,34 @@ export default function Contact() {
       message: ""
     });
   };
-
   const handleInputChange = (field: string, value: string) => {
     setFormData(prev => ({
       ...prev,
       [field]: value
     }));
   };
-
-  const contactInfo = [
-    {
-      icon: Phone,
-      title: "Phone",
-      details: [
-        "Main Office: 0800 123 456",
-        "Recruitment: 0800 123 457", 
-        "Emergency: 0800 123 458"
-      ]
-    },
-    {
-      icon: Mail,
-      title: "Email",
-      details: [
-        "info@lumencare.co.uk",
-        "recruitment@lumencare.co.uk",
-        "support@lumencare.co.uk"
-      ]
-    },
-    {
-      icon: MapPin,
-      title: "Address",
-      details: [
-        "Lumen Care Ltd",
-        "123 Care Street",
-        "Birmingham, B1 1AA",
-        "United Kingdom"
-      ]
-    },
-    {
-      icon: Clock,
-      title: "Office Hours",
-      details: [
-        "Monday - Friday: 9:00 AM - 6:00 PM",
-        "Saturday: 10:00 AM - 2:00 PM", 
-        "Sunday: Closed",
-        "Emergency line: 24/7"
-      ]
-    }
-  ];
-
-  return (
-    <div className="min-h-screen">
+  const contactInfo = [{
+    icon: Phone,
+    title: "Phone",
+    details: ["Main Office: 0800 123 456", "Recruitment: 0800 123 457", "Emergency: 0800 123 458"]
+  }, {
+    icon: Mail,
+    title: "Email",
+    details: ["info@lumencare.co.uk", "recruitment@lumencare.co.uk", "support@lumencare.co.uk"]
+  }, {
+    icon: MapPin,
+    title: "Address",
+    details: ["Lumen Care Ltd", "123 Care Street", "Birmingham, B1 1AA", "United Kingdom"]
+  }, {
+    icon: Clock,
+    title: "Office Hours",
+    details: ["Monday - Friday: 9:00 AM - 6:00 PM", "Saturday: 10:00 AM - 2:00 PM", "Sunday: Closed", "Emergency line: 24/7"]
+  }];
+  return <div className="min-h-screen">
       {/* Hero Section */}
       <section className="py-20 bg-gradient-hero">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
-            Contact Lumen Care Ltd
-          </h1>
+          <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6">Contact Us</h1>
           <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
             We're here to help with all your care and staffing needs. Get in touch with our friendly team today.
           </p>
@@ -126,66 +97,22 @@ export default function Contact() {
                   <div className="grid md:grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label htmlFor="name">Full Name *</Label>
-                      <Input
-                        id="name"
-                        type="text"
-                        value={formData.name}
-                        onChange={(e) => handleInputChange("name", e.target.value)}
-                        placeholder="Your full name"
-                        required
-                      />
+                      <Input id="name" type="text" value={formData.name} onChange={e => handleInputChange("name", e.target.value)} placeholder="Your full name" required />
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="email">Email Address *</Label>
-                      <Input
-                        id="email"
-                        type="email"
-                        value={formData.email}
-                        onChange={(e) => handleInputChange("email", e.target.value)}
-                        placeholder="your.email@example.com"
-                        required
-                      />
+                      <Input id="email" type="email" value={formData.email} onChange={e => handleInputChange("email", e.target.value)} placeholder="your.email@example.com" required />
                     </div>
                   </div>
 
                   <div className="grid md:grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="phone">Phone Number</Label>
-                      <Input
-                        id="phone"
-                        type="tel"
-                        value={formData.phone}
-                        onChange={(e) => handleInputChange("phone", e.target.value)}
-                        placeholder="Your phone number"
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="enquiryType">Enquiry Type</Label>
-                      <Select value={formData.enquiryType} onValueChange={(value) => handleInputChange("enquiryType", value)}>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select enquiry type" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="supported-living">Supported Living Services</SelectItem>
-                          <SelectItem value="recruitment">Healthcare Recruitment</SelectItem>
-                          <SelectItem value="emergency">Emergency Staffing</SelectItem>
-                          <SelectItem value="partnership">Partnership Opportunities</SelectItem>
-                          <SelectItem value="general">General Enquiry</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
+                    
+                    
                   </div>
 
                   <div className="space-y-2">
                     <Label htmlFor="message">Message *</Label>
-                    <Textarea
-                      id="message"
-                      rows={6}
-                      value={formData.message}
-                      onChange={(e) => handleInputChange("message", e.target.value)}
-                      placeholder="Please tell us about your enquiry or how we can help you..."
-                      required
-                    />
+                    <Textarea id="message" rows={6} value={formData.message} onChange={e => handleInputChange("message", e.target.value)} placeholder="Please tell us about your enquiry or how we can help you..." required />
                   </div>
 
                   <Button type="submit" size="lg" className="w-full">
@@ -208,8 +135,7 @@ export default function Contact() {
               </div>
 
               <div className="grid gap-6">
-                {contactInfo.map((info, index) => (
-                  <Card key={index} className="border-border">
+                {contactInfo.map((info, index) => <Card key={index} className="border-border">
                     <CardContent className="p-6">
                       <div className="flex items-start space-x-4">
                         <div className="w-12 h-12 rounded-lg bg-primary-soft flex items-center justify-center flex-shrink-0">
@@ -219,16 +145,13 @@ export default function Contact() {
                           <h3 className="text-lg font-semibold text-foreground mb-2">
                             {info.title}
                           </h3>
-                          {info.details.map((detail, detailIndex) => (
-                            <p key={detailIndex} className="text-muted-foreground">
+                          {info.details.map((detail, detailIndex) => <p key={detailIndex} className="text-muted-foreground">
                               {detail}
-                            </p>
-                          ))}
+                            </p>)}
                         </div>
                       </div>
                     </CardContent>
-                  </Card>
-                ))}
+                  </Card>)}
               </div>
             </div>
           </div>
@@ -286,6 +209,5 @@ export default function Contact() {
           </Card>
         </div>
       </section>
-    </div>
-  );
+    </div>;
 }
