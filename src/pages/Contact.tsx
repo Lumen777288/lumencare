@@ -55,11 +55,7 @@ export default function Contact() {
   const contactInfo = {
     icon: Phone,
     title: "Contact Information",
-    details: [
-      "Office number: 020 3004 4719",
-      "Recruitment email: staffing@lumencare.co.uk", 
-      "Supported living: info@lumencare.co.uk"
-    ]
+    details: ["Office number: 020 3004 4719", "Recruitment email: staffing@lumencare.co.uk", "Supported living: info@lumencare.co.uk"]
   };
   return <div className="min-h-screen">
       {/* Hero Section */}
@@ -136,11 +132,9 @@ export default function Contact() {
                       <h3 className="text-lg font-semibold text-foreground mb-2">
                         {contactInfo.title}
                       </h3>
-                      {contactInfo.details.map((detail, detailIndex) => (
-                        <p key={detailIndex} className="text-muted-foreground">
+                      {contactInfo.details.map((detail, detailIndex) => <p key={detailIndex} className="text-muted-foreground">
                           {detail}
-                        </p>
-                      ))}
+                        </p>)}
                     </div>
                   </div>
                 </CardContent>
@@ -173,33 +167,6 @@ export default function Contact() {
       </section>
 
       {/* Map Section */}
-      <section className="py-20 bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-              Find Our Office
-            </h2>
-            <p className="text-xl text-muted-foreground">
-              Located in the heart of Birmingham, we're easily accessible by public transport and car.
-            </p>
-          </div>
-          
-          <Card className="border-border overflow-hidden">
-            <div className="h-96 bg-gradient-primary flex items-center justify-center">
-              <div className="text-center text-white">
-                <MapPin className="h-16 w-16 mx-auto mb-4" />
-                <h3 className="text-2xl font-bold mb-2">Interactive Map</h3>
-                <p className="text-white/90">
-                  Lumen Care Ltd<br />
-                  123 Care Street, Birmingham, B1 1AA
-                </p>
-                <Button variant="outline" className="mt-4 bg-white/10 border-white/20 text-white hover:bg-white hover:text-primary">
-                  View on Google Maps
-                </Button>
-              </div>
-            </div>
-          </Card>
-        </div>
-      </section>
+      
     </div>;
 }
