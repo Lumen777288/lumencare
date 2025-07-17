@@ -162,13 +162,7 @@ export default function Recruitment() {
             <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
               Last-minute staff shortage? Our emergency cover service provides rapid response staffing solutions to ensure continuity of care when you need it most.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" variant="trust">
-                <Clock className="mr-2 h-5 w-5" />
-                24/7 Emergency Line
-              </Button>
-              
-            </div>
+            
           </div>
         </div>
       </section>
