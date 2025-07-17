@@ -55,7 +55,7 @@ export default function Contact() {
   const contactInfo = {
     icon: Phone,
     title: "Contact Information",
-    details: ["Office number: 020 3004 4719", "Recruitment email: staffing@lumencare.co.uk", "Supported living: info@lumencare.co.uk"]
+    details: ["Office Hotline: 020 3004 4719", "Recruitment email: staffing@lumencare.co.uk", "Supported living: info@lumencare.co.uk"]
   };
   return <div className="min-h-screen">
       {/* Hero Section */}
