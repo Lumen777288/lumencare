@@ -132,12 +132,12 @@ export default function Recruitment() {
       {/* Sectors We Serve */}
       <section className="py-20 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-center justify-center text-left\n">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6 text-center">
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
                 Healthcare Sectors We Serve
               </h2>
-              <p className="text-xl text-muted-foreground max-w-3xl mx-auto text-center">
+              <p className="text-xl text-muted-foreground mb-8">
                 We work with healthcare organisations across all sectors, providing flexible staffing solutions tailored to your specific requirements and regulatory standards.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
