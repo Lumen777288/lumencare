@@ -55,15 +55,13 @@ export function AppSidebar() {
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton 
                     asChild
-                    className={`w-full justify-start h-12 ${
-                      isActive(item.url)
-                        ? "bg-primary text-primary-foreground shadow-lg"
-                        : "hover:bg-accent hover:text-accent-foreground"
-                    }`}
+                    isActive={isActive(item.url)}
+                    size="lg"
+                    className="w-full justify-start"
                   >
                     <NavLink to={item.url} className="flex items-center">
-                      <item.icon className={`${isCollapsed ? "h-5 w-5" : "h-5 w-5 mr-3"}`} />
-                      {!isCollapsed && <span className="font-medium">{item.title}</span>}
+                      <item.icon className="h-5 w-5" />
+                      {!isCollapsed && <span className="ml-3 font-medium">{item.title}</span>}
                     </NavLink>
                   </SidebarMenuButton>
                 </SidebarMenuItem>

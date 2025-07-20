@@ -18,11 +18,7 @@ export function Layout({ children }: LayoutProps) {
           {/* Header with sidebar trigger */}
           <header className="sticky top-0 z-40 h-16 bg-background/95 backdrop-blur-sm border-b border-border shadow-soft">
             <div className="h-full px-4 flex items-center">
-              <SidebarTrigger asChild>
-                <Button variant="ghost" size="icon" className="hover:bg-accent">
-                  <Menu className="h-5 w-5" />
-                </Button>
-              </SidebarTrigger>
+            <SidebarTrigger />
             </div>
           </header>
 
