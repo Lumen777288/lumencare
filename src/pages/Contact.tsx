@@ -156,11 +156,11 @@ export default function Contact() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button size="lg" variant="trust">
               <Phone className="mr-2 h-5 w-5" />
-              Emergency Line: 020 3004 4719
+              Call us
             </Button>
             <Button size="lg" variant="outline">
               <Mail className="mr-2 h-5 w-5" />
-              info@lumencare.co.uk
+              Email us
             </Button>
           </div>
         </div>
