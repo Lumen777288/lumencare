@@ -154,13 +154,17 @@ export default function Contact() {
             For urgent staffing needs or emergency support, our dedicated team is available 24/7.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" variant="trust">
-              <Phone className="mr-2 h-5 w-5" />
-              Call us
+            <Button size="lg" variant="trust" asChild>
+              <a href="tel:02030044719">
+                <Phone className="mr-2 h-5 w-5" />
+                Call us
+              </a>
             </Button>
-            <Button size="lg" variant="outline">
-              <Mail className="mr-2 h-5 w-5" />
-              Email us
+            <Button size="lg" variant="outline" asChild>
+              <a href="mailto:info@lumencare.co.uk">
+                <Mail className="mr-2 h-5 w-5" />
+                Email us
+              </a>
             </Button>
           </div>
         </div>
