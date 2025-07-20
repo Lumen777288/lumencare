@@ -31,9 +31,7 @@ export function AppSidebar() {
   };
   const isCollapsed = state === "collapsed";
   return <Sidebar className="border-r border-border bg-card/50 backdrop-blur-sm">
-      <SidebarHeader className="p-4 border-b border-border">
-        
-      </SidebarHeader>
+      
 
       <SidebarContent className="p-4">
         <SidebarGroup>
