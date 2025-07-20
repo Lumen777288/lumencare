@@ -136,7 +136,7 @@ export default function Contact() {
                         const [label, value] = detail.split(': ');
                         return (
                           <p key={detailIndex} className="text-muted-foreground mb-2 sm:mb-1">
-                            {label}: <span className="text-yellow-400">{value}</span>
+                            {label}: <span className="text-primary">{value}</span>
                           </p>
                         );
                       })}
