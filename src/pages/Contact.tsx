@@ -112,7 +112,7 @@ export default function Contact() {
             </Card>
 
             {/* Contact Information */}
-            <div className="space-y-8">
+            <div className="space-y-8 lg:flex lg:flex-col lg:justify-center lg:pt-16">
               <div>
                 <h2 className="text-3xl font-bold text-foreground mb-6">
                   Get in Touch
