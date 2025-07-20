@@ -26,27 +26,7 @@ export function Layout({ children }: LayoutProps) {
 function LayoutContent({ children }: LayoutProps) {
   const { setOpen, state } = useSidebar();
 
-  // Close sidebar when clicking buttons or links (except sidebar trigger)
-  useEffect(() => {
-    const handleClick = (event: MouseEvent) => {
-      const target = event.target as HTMLElement;
-      const clickedElement = target.closest('button, a, [role="button"]');
-      
-      // Don't close if clicking on sidebar trigger or elements within the sidebar
-      const sidebar = document.querySelector('[data-sidebar="sidebar"]');
-      const isWithinSidebar = sidebar && sidebar.contains(target);
-      const isSidebarTrigger = target.closest('[data-sidebar="trigger"]') || 
-                               clickedElement?.getAttribute('data-sidebar') === 'trigger';
-      
-      // Don't close sidebar if clicking within sidebar content or on sidebar navigation
-      if (clickedElement && !isWithinSidebar && !isSidebarTrigger && state === 'expanded') {
-        setOpen(false);
-      }
-    };
-
-    document.addEventListener('click', handleClick);
-    return () => document.removeEventListener('click', handleClick);
-  }, [setOpen, state]);
+  // Note: Removed aggressive global click handler that was causing text to disappear
 
   return (
     <div className="flex min-h-screen w-full bg-background">
