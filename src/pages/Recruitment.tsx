@@ -38,7 +38,7 @@ export default function Recruitment() {
     title: "Compliant & Regulated",
     description: "Full CQC compliance with comprehensive insurance and adherence to all healthcare regulations."
   }];
-  const sectors = ["Residential Care Homes", "Nursing Homes", "NHS Trusts & Hospitals", "Domiciliary Care Agencies", "Supported Living Services", "Learning Disability Services", "Mental Health Services", "Private Healthcare Providers"];
+  const sectors = ["NHS Trusts & Hospitals", "Domiciliary Care Agencies", "Supported Living Services", "Learning Disability Services", "Mental Health Services", "Private Healthcare Providers"];
   return <div className="min-h-screen">
       {/* Hero Section */}
       <section className="relative py-20 lg:py-32 bg-gradient-hero">
