@@ -132,9 +132,14 @@ export default function Contact() {
                       <h3 className="text-lg font-semibold text-foreground mb-2">
                         {contactInfo.title}
                       </h3>
-                      {contactInfo.details.map((detail, detailIndex) => <p key={detailIndex} className="text-muted-foreground">
-                          {detail}
-                        </p>)}
+                      {contactInfo.details.map((detail, detailIndex) => {
+                        const [label, value] = detail.split(': ');
+                        return (
+                          <p key={detailIndex} className="text-muted-foreground mb-2 sm:mb-1">
+                            {label}: <span className="text-yellow-400">{value}</span>
+                          </p>
+                        );
+                      })}
                     </div>
                   </div>
                 </CardContent>
