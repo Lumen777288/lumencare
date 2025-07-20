@@ -35,13 +35,13 @@ export function AppSidebar() {
 
   return (
     <Sidebar className="border-r border-border bg-card/50 backdrop-blur-sm">
-      <SidebarHeader className="p-6 border-b border-border">
-        <div className="flex items-center justify-center">
+      <SidebarHeader className="p-4 border-b border-border">
+        <div className="flex items-start justify-start">
           <img 
             src="/lovable-uploads/3b975e2a-f203-4999-bafd-c8b168d9b400.png" 
             alt="Lumen Care Group Logo" 
             className={`transition-all duration-300 ${
-              isCollapsed ? "h-12 w-auto" : "h-24 w-auto max-w-full"
+              isCollapsed ? "h-16 w-auto" : "h-28 w-auto max-w-full"
             }`}
           />
         </div>

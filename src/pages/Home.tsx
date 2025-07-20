@@ -42,13 +42,6 @@ export default function Home() {
         </div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-4xl mx-auto">
-            <div className="flex justify-center mb-8">
-              <img 
-                src="/lovable-uploads/3b975e2a-f203-4999-bafd-c8b168d9b400.png" 
-                alt="Lumen Care Group Logo" 
-                className="h-40 w-auto max-w-full"
-              />
-            </div>
             <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6 leading-tight">
               Supporting Care Leavers & Healthcare Providers
             </h1>
