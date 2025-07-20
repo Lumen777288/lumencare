@@ -20,7 +20,8 @@ const items = [{
 }];
 export function AppSidebar() {
   const {
-    state
+    state,
+    setOpen
   } = useSidebar();
   const location = useLocation();
   const currentPath = location.pathname;
@@ -39,7 +40,7 @@ export function AppSidebar() {
             <SidebarMenu className="space-y-2">
               {items.map(item => <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild isActive={isActive(item.url)} size="lg" className={`w-full justify-start transition-all duration-200 rounded-lg ${isActive(item.url) ? "!bg-yellow-500 !text-white shadow-lg" : "hover:bg-primary/20 hover:border hover:border-primary hover:text-primary"}`}>
-                    <NavLink to={item.url} className="flex items-center">
+                    <NavLink to={item.url} className="flex items-center" onClick={() => setOpen(false)}>
                       <item.icon className="h-5 w-5" />
                       {!isCollapsed && <span className="ml-3 font-medium">{item.title}</span>}
                     </NavLink>
