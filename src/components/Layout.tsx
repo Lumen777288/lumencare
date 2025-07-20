@@ -17,8 +17,16 @@ export function Layout({ children }: LayoutProps) {
         <div className="flex-1 flex flex-col">
           {/* Header with sidebar trigger */}
           <header className="sticky top-0 z-40 h-16 bg-background/95 backdrop-blur-sm border-b border-border shadow-soft">
-            <div className="h-full px-4 flex items-center">
-            <SidebarTrigger />
+            <div className="h-full px-4 flex items-center justify-between w-full">
+              <SidebarTrigger />
+              <div className="flex-1 flex justify-center">
+                <img 
+                  src="/lovable-uploads/3b975e2a-f203-4999-bafd-c8b168d9b400.png" 
+                  alt="Lumen Care Group Logo" 
+                  className="h-12 w-auto max-w-full"
+                />
+              </div>
+              <div className="w-8"></div> {/* Spacer to balance the trigger */}
             </div>
           </header>
 
