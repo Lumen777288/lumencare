@@ -139,21 +139,24 @@ export default function SupportedLiving() {
       {/* Outcomes Section */}
       <section className="py-20 bg-background">
         <div className="w-full mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-4xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
-              Proven Results & Outcomes
-            </h2>
-            <p className="text-xl text-muted-foreground mb-8">
-              Our commitment to excellence shows in the success of the young people we support. Here are some of our key achievements:
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-4xl mx-auto justify-items-center">
-              {outcomes.map((outcome, index) => (
-                <div key={index} className="flex items-center justify-start space-x-3 w-full max-w-xs">
-                  <div className="w-2 h-2 rounded-full bg-care flex-shrink-0"></div>
-                  <span className="text-foreground font-medium text-left">{outcome}</span>
-                </div>
-              ))}
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
+                Proven Results & Outcomes
+              </h2>
+              <p className="text-xl text-muted-foreground mb-8">
+                Our commitment to excellence shows in the success of the young people we support. Here are some of our key achievements:
+              </p>
+              <div className="space-y-4">
+                {outcomes.map((outcome, index) => <div key={index} className="flex items-start space-x-3">
+                    <div className="w-6 h-6 rounded-full bg-care flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <div className="w-2 h-2 rounded-full bg-white"></div>
+                    </div>
+                    <p className="text-foreground font-medium">{outcome}</p>
+                  </div>)}
+              </div>
             </div>
+            
           </div>
         </div>
       </section>
