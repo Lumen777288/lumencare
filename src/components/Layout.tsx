@@ -33,10 +33,12 @@ function LayoutContent({ children }: LayoutProps) {
       const clickedElement = target.closest('button, a, [role="button"]');
       
       // Don't close if clicking on sidebar trigger or elements within the sidebar
-      const isWithinSidebar = target.closest('[data-sidebar]');
+      const sidebar = document.querySelector('[data-sidebar="sidebar"]');
+      const isWithinSidebar = sidebar && sidebar.contains(target);
       const isSidebarTrigger = target.closest('[data-sidebar="trigger"]') || 
                                clickedElement?.getAttribute('data-sidebar') === 'trigger';
       
+      // Don't close sidebar if clicking within sidebar content or on sidebar navigation
       if (clickedElement && !isWithinSidebar && !isSidebarTrigger && state === 'expanded') {
         setOpen(false);
       }
