@@ -1,6 +1,8 @@
 import { Home, Users, Briefcase, MessageCircle, Heart } from "lucide-react";
 import { NavLink, useLocation } from "react-router-dom";
 import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarHeader, useSidebar } from "@/components/ui/sidebar";
+import { useIsMobile } from "@/hooks/use-mobile";
+
 const items = [{
   title: "Home",
   url: "/",
@@ -18,31 +20,41 @@ const items = [{
   url: "/contact",
   icon: MessageCircle
 }];
+
 export function AppSidebar() {
   const {
     state,
     setOpen
   } = useSidebar();
   const location = useLocation();
+  const isMobile = useIsMobile();
   const currentPath = location.pathname;
+  
   const isActive = (path: string) => {
     if (path === "/" && currentPath === "/") return true;
     if (path !== "/" && currentPath.startsWith(path)) return true;
     return false;
   };
+  
   const isCollapsed = state === "collapsed";
-  return <Sidebar className="border-r border-border bg-card/50 backdrop-blur-sm">
-      
+  
+  const handleNavClick = () => {
+    // Only close sidebar on mobile
+    if (isMobile) {
+      setOpen(false);
+    }
+  };
 
+  return <Sidebar className="border-r border-border bg-card/50 backdrop-blur-sm">
       <SidebarContent className="p-4 mt-36">
         <SidebarGroup>
           <SidebarGroupContent>
             <SidebarMenu className="space-y-2">
               {items.map(item => <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild isActive={isActive(item.url)} size="lg" className={`w-full justify-start transition-all duration-200 rounded-lg ${isActive(item.url) ? "!bg-primary !text-primary-foreground shadow-lg" : "hover:bg-primary/20 hover:border hover:border-primary hover:text-primary"}`}>
-                    <NavLink to={item.url} className="flex items-center">
+                    <NavLink to={item.url} className="flex items-center" onClick={handleNavClick}>
                       <item.icon className="h-5 w-5" />
-                      {!isCollapsed && <span className="ml-3 font-medium">{item.title}</span>}
+                      <span className="ml-3 font-medium">{item.title}</span>
                     </NavLink>
                   </SidebarMenuButton>
                 </SidebarMenuItem>)}
