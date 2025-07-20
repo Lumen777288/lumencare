@@ -141,9 +141,9 @@ export default function Recruitment() {
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-4xl mx-auto justify-items-center">
               {sectors.map((sector, index) => (
-                <div key={index} className="flex items-center space-x-3">
+                <div key={index} className="flex items-center justify-start space-x-3 w-full max-w-xs">
                   <div className="w-2 h-2 rounded-full bg-trust flex-shrink-0"></div>
-                  <span className="text-foreground font-medium">{sector}</span>
+                  <span className="text-foreground font-medium text-left">{sector}</span>
                 </div>
               ))}
             </div>
