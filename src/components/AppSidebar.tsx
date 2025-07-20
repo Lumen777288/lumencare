@@ -33,7 +33,7 @@ export function AppSidebar() {
   return <Sidebar className="border-r border-border bg-card/50 backdrop-blur-sm">
       
 
-      <SidebarContent className="p-4">
+      <SidebarContent className="p-4 mt-36">
         <SidebarGroup>
           <SidebarGroupContent>
             <SidebarMenu className="space-y-2">
