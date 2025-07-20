@@ -139,7 +139,7 @@ export default function Recruitment() {
             <p className="text-xl text-muted-foreground mb-8">
               We work with healthcare organisations across all sectors, providing flexible staffing solutions tailored to your specific requirements and regulatory standards.
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-4xl mx-auto">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-4xl mx-auto justify-items-center">
               {sectors.map((sector, index) => (
                 <div key={index} className="flex items-center space-x-3">
                   <div className="w-2 h-2 rounded-full bg-trust flex-shrink-0"></div>
