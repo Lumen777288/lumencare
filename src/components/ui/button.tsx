@@ -18,7 +18,7 @@ const buttonVariants = cva(
           "bg-secondary text-secondary-foreground hover:bg-secondary/90 shadow-soft hover:shadow-card",
         ghost: "hover:bg-accent-soft hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        trust: "bg-trust text-foreground hover:bg-trust/90 shadow-soft hover:shadow-card",
+        trust: "bg-trust text-primary-foreground hover:bg-trust/90 shadow-soft hover:shadow-card",
         care: "bg-care text-white hover:bg-care/90 shadow-soft hover:shadow-card",
       },
       size: {
