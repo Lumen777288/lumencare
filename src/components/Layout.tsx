@@ -24,7 +24,27 @@ export function Layout({ children }: LayoutProps) {
 }
 
 function LayoutContent({ children }: LayoutProps) {
-  const { setOpen } = useSidebar();
+  const { setOpen, state } = useSidebar();
+
+  // Close sidebar when clicking buttons or links (except sidebar trigger)
+  useEffect(() => {
+    const handleClick = (event: MouseEvent) => {
+      const target = event.target as HTMLElement;
+      const clickedElement = target.closest('button, a, [role="button"]');
+      
+      // Don't close if clicking on sidebar trigger or elements within the sidebar
+      const isWithinSidebar = target.closest('[data-sidebar]');
+      const isSidebarTrigger = target.closest('[data-sidebar="trigger"]') || 
+                               clickedElement?.getAttribute('data-sidebar') === 'trigger';
+      
+      if (clickedElement && !isWithinSidebar && !isSidebarTrigger && state === 'expanded') {
+        setOpen(false);
+      }
+    };
+
+    document.addEventListener('click', handleClick);
+    return () => document.removeEventListener('click', handleClick);
+  }, [setOpen, state]);
 
   return (
     <div className="flex min-h-screen w-full bg-background">
