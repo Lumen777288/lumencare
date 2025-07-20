@@ -3,7 +3,7 @@ import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/AppSidebar";
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useLocation } from "react-router-dom";
+import { useLocation, Link } from "react-router-dom";
 
 interface LayoutProps {
   children: ReactNode;
@@ -26,11 +26,13 @@ export function Layout({ children }: LayoutProps) {
             <div className="h-full px-4 flex items-center justify-between w-full">
               <SidebarTrigger />
               <div className="flex-1 flex justify-center">
-                <img 
-                  src="/lovable-uploads/3b975e2a-f203-4999-bafd-c8b168d9b400.png" 
-                  alt="Lumen Care Group Logo" 
-                  className="h-28 w-auto max-w-full"
-                />
+                <Link to="/">
+                  <img 
+                    src="/lovable-uploads/3b975e2a-f203-4999-bafd-c8b168d9b400.png" 
+                    alt="Lumen Care Group Logo" 
+                    className="h-28 w-auto max-w-full cursor-pointer"
+                  />
+                </Link>
               </div>
               <div className="w-8"></div> {/* Spacer to balance the trigger */}
             </div>
