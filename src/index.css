@@ -9,18 +9,18 @@ All colors MUST be HSL.
 @layer base {
   :root {
     /* Darkest black theme */
-    --background: 0 0% 2%;
+    --background: 0 0% 0%;
     --foreground: 45 100% 90%;
 
-    --card: 0 0% 4%;
+    --card: 0 0% 0%;
     --card-foreground: 45 100% 90%;
 
-    --popover: 0 0% 4%;
+    --popover: 0 0% 0%;
     --popover-foreground: 45 100% 90%;
 
     /* Gold primary from logo */
     --primary: 45 100% 75%;
-    --primary-foreground: 0 0% 2%;
+    --primary-foreground: 0 0% 0%;
     --primary-soft: 45 100% 15%;
 
     --secondary: 0 0% 8%;
@@ -31,7 +31,7 @@ All colors MUST be HSL.
     --muted-foreground: 0 0% 65%;
 
     --accent: 45 80% 60%;
-    --accent-foreground: 0 0% 2%;
+    --accent-foreground: 0 0% 0%;
     --accent-soft: 45 50% 8%;
 
     --trust: 45 100% 75%;
@@ -60,10 +60,10 @@ All colors MUST be HSL.
 
     --radius: 0.5rem;
 
-    --sidebar-background: 0 0% 2%;
+    --sidebar-background: 0 0% 0%;
     --sidebar-foreground: 45 100% 90%;
     --sidebar-primary: 45 100% 75%;
-    --sidebar-primary-foreground: 0 0% 2%;
+    --sidebar-primary-foreground: 0 0% 0%;
     --sidebar-accent: 0 0% 6%;
     --sidebar-accent-foreground: 45 100% 90%;
     --sidebar-border: 0 0% 10%;
