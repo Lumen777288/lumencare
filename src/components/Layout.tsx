@@ -23,7 +23,7 @@ export function Layout({ children }: LayoutProps) {
                 <img 
                   src="/lovable-uploads/3b975e2a-f203-4999-bafd-c8b168d9b400.png" 
                   alt="Lumen Care Group Logo" 
-                  className="h-16 w-auto max-w-full"
+                  className="h-28 w-auto max-w-full"
                 />
               </div>
               <div className="w-8"></div> {/* Spacer to balance the trigger */}
