@@ -16,7 +16,7 @@ export function Layout({ children }: LayoutProps) {
         
         <div className="flex-1 flex flex-col">
           {/* Header with sidebar trigger */}
-          <header className="sticky top-0 z-40 h-24 bg-background/95 backdrop-blur-sm border-b border-border shadow-soft w-64">
+          <header className="sticky top-0 z-40 h-32 bg-background/95 backdrop-blur-sm border-b border-border shadow-soft w-64">
             <div className="h-full px-4 flex items-center justify-between w-full">
               <SidebarTrigger />
               <div className="flex-1 flex justify-center">
