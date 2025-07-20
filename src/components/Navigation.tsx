@@ -29,7 +29,7 @@ export function Navigation() {
             <img 
               src="/lovable-uploads/75c65029-66f3-4a87-8d7b-2908edd3adb7.png" 
               alt="Lumen Care Group Logo" 
-              className="h-10 w-auto"
+              className="h-12 w-auto"
             />
           </Link>
 
