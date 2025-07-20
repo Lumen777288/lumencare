@@ -8,31 +8,31 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* Dark theme base colors */
-    --background: 240 10% 8%;
-    --foreground: 45 100% 85%;
+    /* Darkest black theme */
+    --background: 0 0% 2%;
+    --foreground: 45 100% 90%;
 
-    --card: 240 10% 12%;
-    --card-foreground: 45 100% 85%;
+    --card: 0 0% 4%;
+    --card-foreground: 45 100% 90%;
 
-    --popover: 240 10% 12%;
-    --popover-foreground: 45 100% 85%;
+    --popover: 0 0% 4%;
+    --popover-foreground: 45 100% 90%;
 
     /* Gold primary from logo */
     --primary: 45 100% 75%;
-    --primary-foreground: 240 10% 8%;
+    --primary-foreground: 0 0% 2%;
     --primary-soft: 45 100% 15%;
 
-    --secondary: 240 15% 20%;
-    --secondary-foreground: 45 100% 85%;
-    --secondary-soft: 240 15% 25%;
+    --secondary: 0 0% 8%;
+    --secondary-foreground: 45 100% 90%;
+    --secondary-soft: 0 0% 12%;
 
-    --muted: 240 10% 15%;
-    --muted-foreground: 240 5% 65%;
+    --muted: 0 0% 6%;
+    --muted-foreground: 0 0% 65%;
 
     --accent: 45 80% 60%;
-    --accent-foreground: 240 10% 8%;
-    --accent-soft: 45 50% 12%;
+    --accent-foreground: 0 0% 2%;
+    --accent-soft: 45 50% 8%;
 
     --trust: 45 100% 75%;
     --trust-soft: 45 100% 15%;
@@ -41,33 +41,37 @@ All colors MUST be HSL.
     --care-soft: 45 90% 15%;
 
     --destructive: 0 84% 60%;
-    --destructive-foreground: 45 100% 85%;
+    --destructive-foreground: 45 100% 90%;
 
-    --border: 240 10% 20%;
-    --input: 240 10% 15%;
+    --border: 0 0% 10%;
+    --input: 0 0% 8%;
     --ring: 45 100% 75%;
 
     /* Dark gradients with gold */
     --gradient-primary: linear-gradient(135deg, hsl(45 100% 75%), hsl(50 90% 65%));
-    --gradient-secondary: linear-gradient(135deg, hsl(240 15% 20%), hsl(240 10% 15%));
-    --gradient-hero: linear-gradient(135deg, hsl(240 10% 12%), hsl(240 15% 18%));
-    --gradient-care: linear-gradient(180deg, hsl(240 10% 15%), hsl(240 15% 20%));
+    --gradient-secondary: linear-gradient(135deg, hsl(0 0% 8%), hsl(0 0% 6%));
+    --gradient-hero: linear-gradient(135deg, hsl(0 0% 4%), hsl(0 0% 8%));
+    --gradient-care: linear-gradient(180deg, hsl(0 0% 6%), hsl(0 0% 8%));
 
-    /* Dark shadows */
-    --shadow-soft: 0 4px 20px -4px hsl(240 50% 4% / 0.4);
-    --shadow-card: 0 8px 30px -8px hsl(240 50% 4% / 0.5);
-    --shadow-hero: 0 20px 60px -20px hsl(45 100% 75% / 0.2);
+    /* Darker shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(0 0% 0% / 0.6);
+    --shadow-card: 0 8px 30px -8px hsl(0 0% 0% / 0.7);
+    --shadow-hero: 0 20px 60px -20px hsl(45 100% 75% / 0.3);
 
     --radius: 0.5rem;
 
-    --sidebar-background: 240 10% 8%;
-    --sidebar-foreground: 45 100% 85%;
+    --sidebar-background: 0 0% 2%;
+    --sidebar-foreground: 45 100% 90%;
     --sidebar-primary: 45 100% 75%;
-    --sidebar-primary-foreground: 240 10% 8%;
-    --sidebar-accent: 240 10% 15%;
-    --sidebar-accent-foreground: 45 100% 85%;
-    --sidebar-border: 240 10% 20%;
+    --sidebar-primary-foreground: 0 0% 2%;
+    --sidebar-accent: 0 0% 6%;
+    --sidebar-accent-foreground: 45 100% 90%;
+    --sidebar-border: 0 0% 10%;
     --sidebar-ring: 45 100% 75%;
+
+    /* Gold hover states */
+    --sidebar-hover: 45 100% 75%;
+    --sidebar-hover-soft: 45 100% 15%;
   }
 
 }

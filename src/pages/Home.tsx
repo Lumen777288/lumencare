@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Heart, Users, Building, Phone, ArrowRight, Shield, Star, Clock } from "lucide-react";
 import heroImage from "@/assets/hero-main.jpg";
+
 export default function Home() {
   const services = [{
     icon: Heart,
@@ -17,6 +18,7 @@ export default function Home() {
     link: "/recruitment",
     color: "trust"
   }];
+
   const values = [{
     icon: Shield,
     title: "Trust & Reliability",
@@ -30,7 +32,9 @@ export default function Home() {
     title: "24/7 Support",
     description: "Round-the-clock support available when you need it most, providing peace of mind for all our service users."
   }];
-  return <div className="min-h-screen">
+
+  return (
+    <div className="min-h-screen">
       {/* Hero Section */}
       <section className="relative bg-gradient-hero py-20 lg:py-32 overflow-hidden">
         <div className="absolute inset-0 opacity-20">
@@ -38,8 +42,19 @@ export default function Home() {
         </div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-4xl mx-auto">
-            <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6 leading-tight">Supporting Care Leavers & Healthcare Providers </h1>
-            <p className="text-xl md:text-2xl text-muted-foreground mb-8 leading-relaxed">At Lumen Care, we're dedicated to empowering care leavers to build independent lives whilst providing healthcare organisations with exceptional staffing solutions.</p>
+            <div className="flex justify-center mb-8">
+              <img 
+                src="/lovable-uploads/3b975e2a-f203-4999-bafd-c8b168d9b400.png" 
+                alt="Lumen Care Group Logo" 
+                className="h-40 w-auto max-w-full"
+              />
+            </div>
+            <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6 leading-tight">
+              Supporting Care Leavers & Healthcare Providers
+            </h1>
+            <p className="text-xl md:text-2xl text-muted-foreground mb-8 leading-relaxed">
+              At Lumen Care, we're dedicated to empowering care leavers to build independent lives whilst providing healthcare organisations with exceptional staffing solutions.
+            </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button size="lg" asChild>
                 <Link to="/supported-living">
@@ -70,7 +85,8 @@ export default function Home() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-8">
-            {services.map((service, index) => <Card key={index} className="group hover:shadow-card transition-all duration-300 border-border">
+            {services.map((service, index) => (
+              <Card key={index} className="group hover:shadow-card transition-all duration-300 border-border">
                 <CardContent className="p-8">
                   <div className={`w-16 h-16 rounded-xl bg-${service.color}-soft flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
                     <service.icon className={`h-8 w-8 text-${service.color}`} />
@@ -88,7 +104,8 @@ export default function Home() {
                     </Link>
                   </Button>
                 </CardContent>
-              </Card>)}
+              </Card>
+            ))}
           </div>
         </div>
       </section>
@@ -106,7 +123,8 @@ export default function Home() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            {values.map((value, index) => <Card key={index} className="text-center border-border bg-card/60 backdrop-blur-sm">
+            {values.map((value, index) => (
+              <Card key={index} className="text-center border-border bg-card/60 backdrop-blur-sm">
                 <CardContent className="p-8">
                   <div className="w-16 h-16 rounded-full bg-primary-soft flex items-center justify-center mx-auto mb-6">
                     <value.icon className="h-8 w-8 text-primary" />
@@ -118,7 +136,8 @@ export default function Home() {
                     {value.description}
                   </p>
                 </CardContent>
-              </Card>)}
+              </Card>
+            ))}
           </div>
         </div>
       </section>
@@ -139,11 +158,9 @@ export default function Home() {
                 Contact Us Today
               </Link>
             </Button>
-            <Button variant="outline" size="lg" asChild>
-              
-            </Button>
           </div>
         </div>
       </section>
-    </div>;
+    </div>
+  );
 }

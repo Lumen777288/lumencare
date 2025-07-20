@@ -41,7 +41,7 @@ export function AppSidebar() {
             src="/lovable-uploads/3b975e2a-f203-4999-bafd-c8b168d9b400.png" 
             alt="Lumen Care Group Logo" 
             className={`transition-all duration-300 ${
-              isCollapsed ? "h-10 w-auto" : "h-20 w-auto max-w-full"
+              isCollapsed ? "h-12 w-auto" : "h-24 w-auto max-w-full"
             }`}
           />
         </div>
@@ -57,7 +57,11 @@ export function AppSidebar() {
                     asChild
                     isActive={isActive(item.url)}
                     size="lg"
-                    className="w-full justify-start"
+                    className={`w-full justify-start transition-all duration-200 rounded-lg ${
+                      isActive(item.url)
+                        ? "bg-primary text-primary-foreground shadow-lg"
+                        : "hover:bg-primary/20 hover:border hover:border-primary hover:text-primary"
+                    }`}
                   >
                     <NavLink to={item.url} className="flex items-center">
                       <item.icon className="h-5 w-5" />
