@@ -1,5 +1,5 @@
 import { Home, Users, Briefcase, MessageCircle, Heart } from "lucide-react";
-import { NavLink, useLocation } from "react-router-dom";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarHeader, useSidebar } from "@/components/ui/sidebar";
 import { useIsMobile } from "@/hooks/use-mobile";
 
@@ -28,6 +28,7 @@ export function AppSidebar() {
     open
   } = useSidebar();
   const location = useLocation();
+  const navigate = useNavigate();
   const isMobile = useIsMobile();
   const currentPath = location.pathname;
   
@@ -42,10 +43,8 @@ export function AppSidebar() {
   const handleNavClick = (e: React.MouseEvent, url: string) => {
     e.preventDefault();
     setOpen(false);
-    // Small delay to allow sidebar to close before navigation
-    setTimeout(() => {
-      window.location.href = url;
-    }, 150);
+    // Use React Router navigation for smooth transitions
+    navigate(url);
   };
 
   return <Sidebar className="border-r border-border bg-card/50 backdrop-blur-sm">
