@@ -53,11 +53,9 @@ export function AppSidebar() {
           <SidebarGroupContent>
             <SidebarMenu className="space-y-2">
               {items.map(item => <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild isActive={isActive(item.url)} size="lg" className={`w-full justify-start transition-all duration-200 rounded-lg ${isActive(item.url) ? "!bg-primary !text-primary-foreground shadow-lg" : "hover:bg-primary/20 hover:border hover:border-primary hover:text-primary"}`}>
-                    <a href={item.url} className="flex items-center" onClick={(e) => handleNavClick(e, item.url)}>
-                      <item.icon className="h-5 w-5" />
-                      <span className="ml-3 font-medium">{item.title}</span>
-                    </a>
+                  <SidebarMenuButton isActive={isActive(item.url)} size="lg" className={`w-full justify-start transition-all duration-200 rounded-lg ${isActive(item.url) ? "!bg-primary !text-primary-foreground shadow-lg" : "hover:bg-primary/20 hover:border hover:border-primary hover:text-primary"}`} onClick={(e) => handleNavClick(e, item.url)}>
+                    <item.icon className="h-5 w-5" />
+                    <span className="ml-3 font-medium">{item.title}</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>)}
             </SidebarMenu>
