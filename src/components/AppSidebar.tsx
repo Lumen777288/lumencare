@@ -43,12 +43,9 @@ export function AppSidebar() {
   
   const handleNavClick = (e: React.MouseEvent, url: string) => {
     e.preventDefault();
-    // Close sidebar on both mobile and desktop
-    if (isMobile) {
-      setOpenMobile(false);
-    } else {
-      setOpen(false);
-    }
+    // Always close sidebar on navigation click
+    setOpenMobile(false);
+    setOpen(false);
     // Small delay to ensure sidebar closes before navigation
     setTimeout(() => {
       navigate(url);
