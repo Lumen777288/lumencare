@@ -39,6 +39,7 @@ export function AppSidebar() {
   const isCollapsed = state === "collapsed";
   
   const handleNavClick = () => {
+    console.log('Nav clicked, isMobile:', isMobile, 'state:', state);
     setOpen(false);
   };
 
