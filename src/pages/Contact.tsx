@@ -184,13 +184,13 @@ export default function Contact() {
             <Button size="lg" variant="trust" asChild>
               <a href="tel:02030044719">
                 <Phone className="mr-2 h-5 w-5" />
-                Call us
+                Call Us
               </a>
             </Button>
             <Button size="lg" variant="outline" asChild>
               <a href="mailto:info@lumencare.co.uk">
                 <Mail className="mr-2 h-5 w-5" />
-                Email us
+                Email Us
               </a>
             </Button>
           </div>
