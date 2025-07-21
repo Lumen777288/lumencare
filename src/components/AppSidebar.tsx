@@ -25,7 +25,8 @@ export function AppSidebar() {
   const {
     state,
     setOpen,
-    open
+    open,
+    setOpenMobile
   } = useSidebar();
   const location = useLocation();
   const navigate = useNavigate();
@@ -42,9 +43,16 @@ export function AppSidebar() {
   
   const handleNavClick = (e: React.MouseEvent, url: string) => {
     e.preventDefault();
-    setOpen(false);
-    // Use React Router navigation for smooth transitions
-    navigate(url);
+    // Close sidebar on both mobile and desktop
+    if (isMobile) {
+      setOpenMobile(false);
+    } else {
+      setOpen(false);
+    }
+    // Small delay to ensure sidebar closes before navigation
+    setTimeout(() => {
+      navigate(url);
+    }, 100);
   };
 
   return <Sidebar className="border-r border-border bg-card/50 backdrop-blur-sm">
