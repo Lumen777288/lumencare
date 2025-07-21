@@ -36,9 +36,7 @@ export default function SupportedLiving() {
         <div className="w-full mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
-                Semi-Independent Living Services
-              </h1>
+              <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6">Supported Living Services</h1>
               <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
                 Empowering care leavers to develop essential life skills, build independence, and successfully transition into adulthood with comprehensive support and guidance.
               </p>
@@ -151,7 +149,7 @@ export default function SupportedLiving() {
             <div className="space-y-4">
               {outcomes.map((outcome, index) => <div key={index} className="flex items-start space-x-3">
                   <div className="w-6 h-6 rounded-full bg-care flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <div className="w-2 h-2 rounded-full bg-black"></div>
+                    <div className="w-2 h-2 rounded-full bg-white"></div>
                   </div>
                   <p className="text-foreground font-medium">{outcome}</p>
                 </div>)}
