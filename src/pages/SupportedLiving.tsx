@@ -151,7 +151,7 @@ export default function SupportedLiving() {
             <div className="space-y-4">
               {outcomes.map((outcome, index) => <div key={index} className="flex items-start space-x-3">
                   <div className="w-6 h-6 rounded-full bg-care flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <div className="w-2 h-2 rounded-full bg-white"></div>
+                    <div className="w-2 h-2 rounded-full bg-foreground"></div>
                   </div>
                   <p className="text-foreground font-medium">{outcome}</p>
                 </div>)}
