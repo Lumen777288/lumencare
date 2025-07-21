@@ -39,10 +39,7 @@ export function AppSidebar() {
   const isCollapsed = state === "collapsed";
   
   const handleNavClick = () => {
-    // Only close sidebar on mobile
-    if (isMobile) {
-      setOpen(false);
-    }
+    setOpen(false);
   };
 
   return <Sidebar className="border-r border-border bg-card/50 backdrop-blur-sm">
