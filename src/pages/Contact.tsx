@@ -7,7 +7,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Phone, Mail, MapPin, Clock, Send, MessageCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import emailjs from '@emailjs/browser';
 export default function Contact() {
   const [formData, setFormData] = useState({
     name: "",
@@ -16,9 +15,8 @@ export default function Contact() {
     enquiryType: "",
     message: ""
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
     // Basic validation
@@ -31,49 +29,9 @@ export default function Contact() {
       return;
     }
 
-    setIsSubmitting(true);
-
-    try {
-      // EmailJS configuration - You'll need to replace these with your actual values
-      const templateParams = {
-        from_name: formData.name,
-        from_email: formData.email,
-        phone: formData.phone || 'Not provided',
-        enquiry_type: formData.enquiryType || 'General Enquiry',
-        message: formData.message,
-        to_name: 'Lumen Care Group',
-      };
-
-      await emailjs.send(
-        'YOUR_SERVICE_ID', // Replace with your EmailJS service ID
-        'YOUR_TEMPLATE_ID', // Replace with your EmailJS template ID  
-        templateParams,
-        'YOUR_PUBLIC_KEY' // Replace with your EmailJS public key
-      );
-
-      toast({
-        title: "Message sent successfully!",
-        description: "We'll get back to you within 24 hours."
-      });
-
-      // Reset form
-      setFormData({
-        name: "",
-        email: "",
-        phone: "",
-        enquiryType: "",
-        message: ""
-      });
-    } catch (error) {
-      console.error('EmailJS error:', error);
-      toast({
-        title: "Failed to send message",
-        description: "Please try again or contact us directly.",
-        variant: "destructive"
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
+    // Form will be handled by Formspree
+    const form = e.target as HTMLFormElement;
+    form.submit();
   };
   const handleInputChange = (field: string, value: string) => {
     setFormData(prev => ({
@@ -110,15 +68,15 @@ export default function Contact() {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit} action="https://formspree.io/f/YOUR_FORM_ID" method="POST" className="space-y-6">
                   <div className="grid md:grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label htmlFor="name">Full Name *</Label>
-                      <Input id="name" type="text" value={formData.name} onChange={e => handleInputChange("name", e.target.value)} placeholder="Your full name" required />
+                      <Input id="name" name="name" type="text" value={formData.name} onChange={e => handleInputChange("name", e.target.value)} placeholder="Your full name" required />
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="email">Email Address *</Label>
-                      <Input id="email" type="email" value={formData.email} onChange={e => handleInputChange("email", e.target.value)} placeholder="your.email@example.com" required />
+                      <Input id="email" name="email" type="email" value={formData.email} onChange={e => handleInputChange("email", e.target.value)} placeholder="your.email@example.com" required />
                     </div>
                   </div>
 
@@ -127,6 +85,7 @@ export default function Contact() {
                       <Label htmlFor="phone">Phone Number</Label>
                       <Input 
                         id="phone" 
+                        name="phone"
                         type="tel" 
                         value={formData.phone} 
                         onChange={(e) => handleInputChange("phone", e.target.value)} 
@@ -135,7 +94,7 @@ export default function Contact() {
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="enquiryType">Enquiry Type</Label>
-                      <Select value={formData.enquiryType} onValueChange={(value) => handleInputChange("enquiryType", value)}>
+                      <Select name="enquiryType" value={formData.enquiryType} onValueChange={(value) => handleInputChange("enquiryType", value)}>
                         <SelectTrigger>
                           <SelectValue placeholder="Select enquiry type" />
                         </SelectTrigger>
@@ -151,12 +110,12 @@ export default function Contact() {
 
                   <div className="space-y-2">
                     <Label htmlFor="message">Message *</Label>
-                    <Textarea id="message" rows={6} value={formData.message} onChange={e => handleInputChange("message", e.target.value)} placeholder="Please tell us about your enquiry or how we can help you..." required />
+                    <Textarea id="message" name="message" rows={6} value={formData.message} onChange={e => handleInputChange("message", e.target.value)} placeholder="Please tell us about your enquiry or how we can help you..." required />
                   </div>
 
-                  <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
+                  <Button type="submit" size="lg" className="w-full">
                     <Send className="mr-2 h-5 w-5" />
-                    {isSubmitting ? 'Sending...' : 'Send Message'}
+                    Send Message
                   </Button>
                 </form>
               </CardContent>
