@@ -39,9 +39,13 @@ export function AppSidebar() {
   
   const isCollapsed = state === "collapsed";
   
-  const handleNavClick = () => {
-    // Force close the sidebar regardless of device
+  const handleNavClick = (e: React.MouseEvent, url: string) => {
+    e.preventDefault();
     setOpen(false);
+    // Small delay to allow sidebar to close before navigation
+    setTimeout(() => {
+      window.location.href = url;
+    }, 150);
   };
 
   return <Sidebar className="border-r border-border bg-card/50 backdrop-blur-sm">
@@ -51,10 +55,10 @@ export function AppSidebar() {
             <SidebarMenu className="space-y-2">
               {items.map(item => <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild isActive={isActive(item.url)} size="lg" className={`w-full justify-start transition-all duration-200 rounded-lg ${isActive(item.url) ? "!bg-primary !text-primary-foreground shadow-lg" : "hover:bg-primary/20 hover:border hover:border-primary hover:text-primary"}`}>
-                    <NavLink to={item.url} className="flex items-center" onClick={handleNavClick}>
+                    <a href={item.url} className="flex items-center" onClick={(e) => handleNavClick(e, item.url)}>
                       <item.icon className="h-5 w-5" />
                       <span className="ml-3 font-medium">{item.title}</span>
-                    </NavLink>
+                    </a>
                   </SidebarMenuButton>
                 </SidebarMenuItem>)}
             </SidebarMenu>
