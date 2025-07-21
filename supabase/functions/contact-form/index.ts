@@ -54,10 +54,22 @@ const handler = async (req: Request): Promise<Response> => {
 
     console.log("Contact saved to database:", data);
 
-    // Send notification email to admin
+    // Determine email destination based on enquiry type
+    let adminEmail = "info@lumencare.co.uk"; // default
+    let departmentName = "General Enquiries";
+    
+    if (enquiryType === "recruitment") {
+      adminEmail = "staffing@lumencare.co.uk";
+      departmentName = "Recruitment Team";
+    } else if (enquiryType === "supported-living") {
+      adminEmail = "info@lumencare.co.uk";
+      departmentName = "Supported Living Team";
+    }
+
+    // Send notification email to appropriate department
     const adminEmailResponse = await resend.emails.send({
       from: "Lumen Care Contact Form <onboarding@resend.dev>",
-      to: ["info@lumencare.co.uk"],
+      to: [adminEmail],
       subject: `New Contact Form Submission - ${enquiryType || 'General Enquiry'}`,
       html: `
         <h2>New Contact Form Submission</h2>
