@@ -24,7 +24,8 @@ const items = [{
 export function AppSidebar() {
   const {
     state,
-    setOpen
+    setOpen,
+    open
   } = useSidebar();
   const location = useLocation();
   const isMobile = useIsMobile();
@@ -39,8 +40,10 @@ export function AppSidebar() {
   const isCollapsed = state === "collapsed";
   
   const handleNavClick = () => {
-    console.log('Nav clicked, isMobile:', isMobile, 'state:', state);
-    setOpen(false);
+    console.log('Nav clicked, isMobile:', isMobile, 'open:', open, 'state:', state);
+    if (isMobile && open) {
+      setOpen(false);
+    }
   };
 
   return <Sidebar className="border-r border-border bg-card/50 backdrop-blur-sm">
