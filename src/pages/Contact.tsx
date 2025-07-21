@@ -144,30 +144,7 @@ export default function Contact() {
                 </p>
               </div>
 
-              {/* Mobile-only Office Hotline */}
-              <Card className="border-border lg:hidden">
-                <CardContent className="p-6">
-                  <div className="flex items-center space-x-4">
-                    <div className="w-12 h-12 rounded-lg bg-primary-soft flex items-center justify-center flex-shrink-0">
-                      <Phone className="h-6 w-6 text-primary" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-semibold text-foreground mb-2">
-                        Office Hotline
-                      </h3>
-                      <a 
-                        href="tel:02030044719" 
-                        className="text-xl font-medium text-primary hover:text-primary/80 transition-colors"
-                      >
-                        020 3004 4719
-                      </a>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* Desktop Contact Information */}
-              <Card className="border-border hidden lg:block">
+              <Card className="border-border">
                 <CardContent className="p-6">
                   <div className="flex items-start space-x-4">
                     <div className="w-12 h-12 rounded-lg bg-primary-soft flex items-center justify-center flex-shrink-0">
