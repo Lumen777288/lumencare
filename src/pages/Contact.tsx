@@ -94,8 +94,30 @@ export default function Contact() {
                   </div>
 
                   <div className="grid md:grid-cols-2 gap-4">
-                    
-                    
+                    <div className="space-y-2">
+                      <Label htmlFor="phone">Phone Number</Label>
+                      <Input 
+                        id="phone" 
+                        type="tel" 
+                        value={formData.phone} 
+                        onChange={e => handleInputChange("phone", e.target.value)} 
+                        placeholder="Your phone number" 
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="enquiryType">Enquiry Type</Label>
+                      <Select value={formData.enquiryType} onValueChange={(value) => handleInputChange("enquiryType", value)}>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select enquiry type" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="supported-living">Supported Living Services</SelectItem>
+                          <SelectItem value="recruitment">Recruitment & Staffing</SelectItem>
+                          <SelectItem value="general">General Enquiry</SelectItem>
+                          <SelectItem value="urgent">Urgent Support Needed</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
                   </div>
 
                   <div className="space-y-2">
