@@ -12,7 +12,7 @@ const items = [{
   url: "/supported-living",
   icon: Heart
 }, {
-  title: "Recruitment & Staffing",
+  title: "Staffing Solutions",
   url: "/recruitment",
   icon: Briefcase
 }, {
