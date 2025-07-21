@@ -182,9 +182,11 @@ export default function Recruitment() {
                 Get Staffing Solutions
               </Link>
             </Button>
-            <Button variant="outline" size="lg">
-              <Phone className="mr-2 h-5 w-5" />
-              Speak to Our Team
+            <Button variant="outline" size="lg" asChild>
+              <a href="tel:+441234567890">
+                <Phone className="mr-2 h-5 w-5" />
+                Speak to Our Team
+              </a>
             </Button>
           </div>
         </div>
