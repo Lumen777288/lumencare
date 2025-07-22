@@ -40,13 +40,29 @@ export default function Contact() {
       const TEMPLATE_ID = 'your_template_id';
       const PUBLIC_KEY = 'your_public_key';
 
+      // Determine email destination based on enquiry type
+      let toEmail = "info@lumencare.co.uk"; // default
+      let departmentName = "General Enquiries Team";
+      
+      if (formData.enquiryType === "recruitment") {
+        toEmail = "staffing@lumencare.co.uk";
+        departmentName = "Recruitment Team";
+      } else if (formData.enquiryType === "supported-living") {
+        toEmail = "info@lumencare.co.uk";
+        departmentName = "Supported Living Team";
+      } else if (formData.enquiryType === "emergency") {
+        toEmail = "emergency@lumencare.co.uk";
+        departmentName = "Emergency Support Team";
+      }
+
       const templateParams = {
         from_name: formData.name,
         from_email: formData.email,
         phone: formData.phone || 'Not provided',
         enquiry_type: formData.enquiryType || 'General Enquiry',
         message: formData.message,
-        to_name: 'Lumen Care Team',
+        to_name: departmentName,
+        to_email: toEmail,
       };
 
       await emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams, PUBLIC_KEY);
