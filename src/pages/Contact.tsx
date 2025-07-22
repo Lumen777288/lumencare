@@ -35,10 +35,10 @@ export default function Contact() {
     setIsSubmitting(true);
 
     try {
-      // EmailJS configuration - you'll need to replace these with your actual values
-      const SERVICE_ID = 'your_service_id';
-      const TEMPLATE_ID = 'your_template_id';
-      const PUBLIC_KEY = 'your_public_key';
+      // EmailJS configuration
+      const SERVICE_ID = 'service_qqz4aar';
+      const TEMPLATE_ID = 'template_tye2wkm';
+      const PUBLIC_KEY = '7s0k65WDJbo6vOz-m';
 
       // Determine email destination based on enquiry type
       let toEmail = "info@lumencare.co.uk"; // default
