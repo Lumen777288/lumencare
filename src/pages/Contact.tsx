@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Phone, Mail, MapPin, Clock, Send, MessageCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { supabase } from "@/integrations/supabase/client";
+import emailjs from '@emailjs/browser';
 export default function Contact() {
   const [formData, setFormData] = useState({
     name: "",
@@ -35,19 +35,21 @@ export default function Contact() {
     setIsSubmitting(true);
 
     try {
-      const { data, error } = await supabase.functions.invoke('contact-form', {
-        body: {
-          name: formData.name,
-          email: formData.email,
-          phone: formData.phone,
-          enquiryType: formData.enquiryType,
-          message: formData.message,
-        },
-      });
+      // EmailJS configuration - you'll need to replace these with your actual values
+      const SERVICE_ID = 'your_service_id';
+      const TEMPLATE_ID = 'your_template_id';
+      const PUBLIC_KEY = 'your_public_key';
 
-      if (error) {
-        throw error;
-      }
+      const templateParams = {
+        from_name: formData.name,
+        from_email: formData.email,
+        phone: formData.phone || 'Not provided',
+        enquiry_type: formData.enquiryType || 'General Enquiry',
+        message: formData.message,
+        to_name: 'Lumen Care Team',
+      };
+
+      await emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams, PUBLIC_KEY);
 
       toast({
         title: "Message sent successfully!",
