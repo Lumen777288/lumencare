@@ -37,7 +37,7 @@ export default function Contact() {
     try {
       // EmailJS configuration
       const SERVICE_ID = 'service_qqz4aar';
-      const TEMPLATE_ID = 'template_6oup20r';
+      const TEMPLATE_ID = 'template_g4mswzf';
       const PUBLIC_KEY = '7s0k65WDJbo6vOz-m';
 
       // Determine email destination based on enquiry type
