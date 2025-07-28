@@ -17,7 +17,7 @@ export function Layout({ children }: LayoutProps) {
   }, [location.pathname]);
 
   return (
-    <SidebarProvider>
+    <SidebarProvider defaultOpen={false}>
       <LayoutContent>{children}</LayoutContent>
     </SidebarProvider>
   );
