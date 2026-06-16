@@ -28,7 +28,7 @@ export function Navigation() {
           <Link to="/" className="flex items-center space-x-3">
             <img 
               src="/lovable-uploads/3b975e2a-f203-4999-bafd-c8b168d9b400.png" 
-              alt="Lumen Care Group Logo" 
+              alt="Lumen Care Logo"
               className="h-16 w-auto"
             />
           </Link>

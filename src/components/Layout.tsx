@@ -41,7 +41,7 @@ function LayoutContent({ children }: LayoutProps) {
               <Link to="/" onClick={() => setOpen(false)}>
                 <img 
                   src="/lovable-uploads/3b975e2a-f203-4999-bafd-c8b168d9b400.png" 
-                  alt="Lumen Care Group Logo" 
+                  alt="Lumen Care Logo"
                   className="h-28 w-auto max-w-full cursor-pointer"
                 />
               </Link>

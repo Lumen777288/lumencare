@@ -43,10 +43,10 @@ export default function Home() {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-4xl mx-auto">
             <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6 leading-tight">
-              Supporting Care Leavers & Healthcare Providers
+              Supporting Care Leavers Towards Independence
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground mb-8 leading-relaxed">
-              At Lumen Care, we're dedicated to empowering care leavers to build independent lives whilst providing healthcare organisations with exceptional staffing solutions.
+              At Lumen Care, we provide semi-independent supported accommodation and life skills support for care leavers aged 16–25, helping them build the foundations for a successful future.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button size="lg" asChild>
@@ -56,9 +56,9 @@ export default function Home() {
                 </Link>
               </Button>
               <Button variant="outline" size="lg" asChild>
-                <Link to="/recruitment">
-                  Staffing Solutions
-                </Link>
+                <a href="#contact">
+                  Make a Referral
+                </a>
               </Button>
             </div>
           </div>
